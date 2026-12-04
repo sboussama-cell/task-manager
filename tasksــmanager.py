@@ -24,8 +24,11 @@ while True:
    showـtasks()
  elif choice == "3":
    showـtasks()
-   num = int(input("Number to delete:"))
-   tasks.pop(num - 1)
+   try:
+    num = int(input("Number to delete:"))
+    tasks.pop(num - 1)
+   except (ValueError, IndexError):  
+    print("Invalid number")
  elif choice == "4":
    with open("tasks.txt","w") as f:
      for i in tasks:
