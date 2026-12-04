@@ -1,8 +1,13 @@
+class Task:
+  def __init__(self, title, done=False):
+    self.title = title
+    self.done = done
 tasks = []
 try:
   with open("tasks.txt","r") as f:
     for line in f:
-      tasks.append(line.strip())
+      parts = line.strip().split("|")
+      tasks.append(Task(parts[0], parts[1]=="1"))
 except FileNotFoundError:
   pass
 def showـtasks():
@@ -10,16 +15,17 @@ def showـtasks():
     print("no tasks yet")
  else:
    for i in range(len(tasks)):
-     print(i+1,"-",tasks[i])
+     print(i+1,"[x]"if tasks[i].done else "[ ]",tasks[i].title)
 while True:
  print("1.add task")
  print("2.show tasks")
  print("3.delete task")
  print("4.Quit") 
+ print("5.complete task")
  choice = input("choice:")
  if choice == "1":
     task = input("task:")
-    tasks.append(task)
+    tasks.append(Task(task))
  elif choice =="2":
    showـtasks()
  elif choice == "3":
@@ -32,7 +38,14 @@ while True:
  elif choice == "4":
    with open("tasks.txt","w") as f:
      for i in tasks:
-       f.write(i + "\n")
+       f.write(i.title + "|" + ("1" if i.done else "0") + "\n")
    break
+ elif choice == "5":
+   showـtasks()
+   try:
+     num = int(input("Number to complete:"))
+     tasks[num - 1].done = True
+   except (ValueError, IndexError):
+    print("Invalid number")
  else:
    print("invalid chioce")
