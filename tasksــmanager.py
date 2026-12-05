@@ -1,13 +1,15 @@
+from datetime import date
 class Task:
-  def __init__(self, title, done=False):
+  def __init__(self, title, done=False, created=None):
     self.title = title
     self.done = done
+    self.created = created or str(date.today())
 tasks = []
 try:
   with open("tasks.txt","r") as f:
     for line in f:
       parts = line.strip().split("|")
-      tasks.append(Task(parts[0], parts[1]=="1"))
+      tasks.append(Task(parts[0], parts[1]=="1", parts[2] if len(parts)>2 else None))
 except FileNotFoundError:
   pass
 def showـtasks():
@@ -15,7 +17,7 @@ def showـtasks():
     print("no tasks yet")
  else:
    for i in range(len(tasks)):
-     print(i+1,"[x]"if tasks[i].done else "[ ]",tasks[i].title)
+     print(i+1,"[x]"if tasks[i].done else "[ ]",tasks[i].title, "-",tasks[i].created)
 while True:
  print("1.add task")
  print("2.show tasks")
@@ -38,7 +40,7 @@ while True:
  elif choice == "4":
    with open("tasks.txt","w") as f:
      for i in tasks:
-       f.write(i.title + "|" + ("1" if i.done else "0") + "\n")
+       f.write(i.title + "|" + ("1" if i.done else "0") + "|" + i.created + "\n")
    break
  elif choice == "5":
    showـtasks()
